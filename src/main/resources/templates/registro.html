@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Lista de Compras</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="menu-lateral">
+            <h2>Lista de Compras</h2>
+
+            <nav>
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/usuarios/cadastro}">Cadastrar</a>
+            </nav>
+        </aside>
+
+        <main class="conteudo-principal">
+            <h1>Cadastro de Usuário</h1>
+
+            <form th:action="@{/usuarios/cadastrar}"
+                  th:object="${usuario}" method="post">
+
+                <div class="campo">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" th:field="*{nome}"
+                           placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" th:field="*{email}"
+                           placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" th:field="*{senha}"
+                           placeholder="Digite sua senha" required>
+                </div>
+
+                <p id="mensagem" th:if="${param.erro}">
+                    Este e-mail já está cadastrado.
+                </p>
+
+                <div class="botoes">
+                    <button type="submit">CONFIRMAR</button>
+                    <button type="button" th:onclick="|window.location.href='@{/}'|">
+                        VOLTAR
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

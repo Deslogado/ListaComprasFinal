@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itens da Lista</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="menu-lateral">
+            <h2>Lista de Compras</h2>
+
+            <nav>
+                <a th:href="@{/principal}">Início</a>
+                <a th:href="@{/listas}">Minhas Listas</a>
+                <a th:href="@{/}">Sair</a>
+            </nav>
+        </aside>
+
+        <main class="conteudo-principal">
+
+            <h1 th:text="${lista.nome}">Itens da Lista</h1>
+
+            <form th:action="@{/listas/{id}/itens/cadastrar(id=${lista.id})}"
+                  method="post">
+
+                <div class="campo">
+                    <label for="nomeItem">Nome do item</label>
+                    <input type="text" id="nomeItem" name="nome"
+                           placeholder="Digite o nome do item" required>
+                </div>
+
+                <div class="campo">
+                    <label for="marca">Marca/Fornecedor</label>
+                    <input type="text" id="marca" name="marcaFornecedor"
+                           placeholder="Digite a marca ou fornecedor">
+                </div>
+
+                <div class="campo">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" name="quantidade"
+                           min="1" placeholder="Digite a quantidade" required>
+                </div>
+
+                <div class="botoes">
+                    <button type="submit">ADICIONAR ITEM</button>
+                    <button type="button"
+                            th:onclick="|window.location.href='@{/listas}'|">
+                        VOLTAR
+                    </button>
+                </div>
+            </form>
+
+            <h2>Itens cadastrados</h2>
+
+            <div th:if="${itens == null or itens.isEmpty()}">
+                <p>Nenhum item cadastrado.</p>
+            </div>
+
+            <div th:each="registro : ${itens}" class="opcao">
+
+                <h2 th:text="${registro.item.nome}">Nome do item</h2>
+
+                <p>
+                    Marca/Fornecedor:
+                    <span th:text="${registro.item.marcaFornecedor}"></span>
+                </p>
+
+                <p>
+                    Quantidade:
+                    <span th:text="${registro.quantidade}"></span>
+                </p>
+
+                <p th:text="${registro.comprado ? 'Comprado' : 'Pendente'}">
+                    Pendente
+                </p>
+
+                <form th:action="@{/listas/{listaId}/itens/{itemId}/editar(listaId=${lista.id}, itemId=${registro.item.id})}"
+                      method="get">
+
+                    <button type="submit">EDITAR</button>
+
+                </form>
+
+                <form th:action="@{/listas/{listaId}/itens/{itemId}/comprado(listaId=${lista.id}, itemId=${registro.item.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            th:text="${registro.comprado ? 'DESMARCAR' : 'MARCAR COMO COMPRADO'}">
+                        MARCAR COMO COMPRADO
+                    </button>
+
+                </form>
+
+                <form th:action="@{/listas/{listaId}/itens/{itemId}/excluir(listaId=${lista.id}, itemId=${registro.item.id})}"
+                      method="post">
+
+                    <button type="submit">EXCLUIR</button>
+
+                </form>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

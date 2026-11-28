@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal - Lista de Compras</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="menu-lateral">
+            <h2>Lista de Compras</h2>
+
+            <nav>
+                <a th:href="@{/principal}">Início</a>
+                <a th:href="@{/listas}">Minhas Listas</a>
+                <a th:href="@{/usuarios/sair}">Sair</a>
+            </nav>
+        </aside>
+
+        <main class="conteudo-principal">
+            <h1>Bem-vindo!</h1>
+            <p>Organize suas compras de maneira simples.</p>
+
+            <div class="area-opcoes">
+                <div class="opcao">
+                    <h2>Minhas Listas</h2>
+                    <p>Visualize e organize suas listas de compras.</p>
+
+                    <button type="button"
+                            th:onclick="|window.location.href='@{/listas}'|">
+                        ACESSAR
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Listas</title>
+    <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <aside class="menu-lateral">
+            <h2>Lista de Compras</h2>
+
+            <nav>
+                <a th:href="@{/principal}">Início</a>
+                <a th:href="@{/listas}">Minhas Listas</a>
+                <a th:href="@{/}">Sair</a>
+            </nav>
+        </aside>
+
+        <main class="conteudo-principal">
+            <h1>Minhas Listas</h1>
+
+            <form th:action="@{/listas/cadastrar}" method="post">
+                <div class="campo">
+                    <label for="nomeLista">Nome da lista</label>
+                    <input type="text" id="nomeLista" name="nome"
+                           placeholder="Digite o nome da lista" required>
+                </div>
+
+                <div class="botoes">
+                    <button type="submit">CRIAR LISTA</button>
+                    <button type="button"
+                            th:onclick="|window.location.href='@{/principal}'|">
+                        VOLTAR
+                    </button>
+                </div>
+            </form>
+
+            <h2>Listas cadastradas</h2>
+
+            <div th:if="${listas == null or listas.isEmpty()}">
+                <p>Nenhuma lista cadastrada.</p>
+            </div>
+
+            <div th:each="lista : ${listas}" class="opcao">
+                <h2 th:text="${lista.nome}">Nome da lista</h2>
+
+                <button type="button"
+                        th:onclick="|window.location.href='@{/listas/{id}/itens(id=${lista.id})}'|">
+                    ABRIR LISTA
+                </button>
+
+                <form th:action="@{/listas/{id}/excluir(id=${lista.id})}"
+                      method="post"
+                      onsubmit="return confirm('Tem certeza que deseja excluir esta lista?');">
+
+                    <button type="submit">EXCLUIR LISTA</button>
+
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script th:src="@{/script.js}"></script>
+</body>
+</html>

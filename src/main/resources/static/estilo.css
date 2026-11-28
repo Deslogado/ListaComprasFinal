@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+.login {
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 40px;
+    text-align: center;
+}
+
+h1 {
+    color: #200d25;
+    margin-bottom: 40px;
+}
+
+.campo {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.botoes {
+    display: flex;
+    gap: 25px;
+    margin-top: 55px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background-color: #2670e8;
+    color: white;
+    font-size: 16px;
+    font-style: italic;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1558bd;
+}
+
+#mensagem {
+    color: red;
+    font-size: 13px;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.menu-lateral {
+    width: 230px;
+    min-height: 100vh;
+    background-color: #200d25;
+    padding: 30px 20px;
+    color: white;
+}
+
+.menu-lateral h2 {
+    font-size: 20px;
+    margin-bottom: 45px;
+}
+
+.menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.menu-lateral a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.menu-lateral a:hover {
+    text-decoration: underline;
+}
+
+.conteudo-principal {
+    flex: 1;
+    padding: 50px;
+    background-color: white;
+}
+
+.conteudo-principal h1 {
+    margin-bottom: 15px;
+}
+
+.area-opcoes {
+    display: flex;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.opcao {
+    width: 300px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.opcao h2 {
+    color: #200d25;
+}
+
+.opcao p {
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.opcao button {
+    width: 100%;
+}
+/* Botões secundários */
+.opcao button {
+    flex: none;
+    width: auto;
+    padding: 8px 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.opcao form {
+    display: inline-block;
+    margin-right: 8px;
+}
